@@ -91,7 +91,7 @@ Pokud stanice vyžaduje specifickou typografii nebo kombinaci prvků (jako např
 
 | Příkaz | Popis |
 | :--- | :--- |
-| `make test` / `make validate` | Spustí kompletní kontrolu všech 1232 piconů, parity a manifestu |
+| `make test` / `make validate` | Spustí kompletní kontrolu všech 1316 piconů, parity a manifestu |
 | `make gallery` | Validuje repozitář a zaktualizuje `index.html` i kontaktní list |
 | `make fix` | Automaticky doplní chybějící velikosti z jednoho rozlišení do druhého |
 | `make build-missing` | Přegeneruje celou DVB-T2 sadu přes `generate_missing_picons.py` |
@@ -108,6 +108,7 @@ Při každém pushi a v každém Pull Requestu spouští GitHub Actions kontrolu
 - `ERR_CANVAS_OVERFLOW`: Logo nesmí zasahovat přímo do okraje canvasu (margin < 5 %).
 - `ERR_TOO_SMALL` / `WARN_SMALL`: Logo nesmí být mikroskopické (max rozměr < 30 %).
 - `ERR_SOLID_BLOCK`: Odhaluje chyby v maskování (plný neprůhledný blok bez výřezu písmen).
+- `ERR_HARDLINK_DST` / `ERR_HARDLINK_DIFF`: Alias ze [`source/hardlinks.sh`](source/hardlinks.sh) musí existovat v obou rozlišeních a být shodný se zdrojem.
 - `ERR_SOURCES_PICON_MISSING`: Zabraňuje rozbitým odkazům v [`source/sources.json`](source/sources.json).
 
 ---

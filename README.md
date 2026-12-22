@@ -2,7 +2,7 @@
 
 [![Picons Quality & CI Pipeline](https://github.com/onhala/picons/actions/workflows/ci.yml/badge.svg)](https://github.com/onhala/picons/actions/workflows/ci.yml)
 [![GitHub Pages](https://img.shields.io/badge/CDN-GitHub%20Pages-blue?logo=github)](https://onhala.github.io/picons/)
-[![Picons Count](https://img.shields.io/badge/picons-1232%20icons-success?logo=visualstudiocode)](https://onhala.github.io/picons/)
+[![Picons Count](https://img.shields.io/badge/picons-1316%20icons-success?logo=visualstudiocode)](https://onhala.github.io/picons/)
 [![Resolution](https://img.shields.io/badge/resolutions-640px%20%7C%201024px-orange)](https://onhala.github.io/picons/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
@@ -160,7 +160,7 @@ Součástí repozitáře je automatizovaný kontrolní skript [`tools/validate_p
 2. **Přesné rozměry a formát:** Striktně vyžaduje rozměr 640×640 px a 1024×1024 px ve formátu PNG.
 3. **Detekce mikroskopických log:** Bounding box loga musí zabírat minimálně 35 % šířky canvasu (zabraňuje nechtěně zmenšeným ikonám).
 4. **Detekce plných ploch / maskovacích chyb:** Měří vnitřní odchylku bodů loga (`stddev`), aby odhalil chybné masky (neprohledné plné čtverce bez výřezu).
-5. **Konzistence hardlinků:** Validuje integritu a existenci aliasů definovaných v [`source/hardlinks.sh`](source/hardlinks.sh).
+5. **Konzistence hardlinků:** Kontroluje, že aliasy existují v obou rozlišeních a shodují se se zdrojem, podle [`source/hardlinks.sh`](source/hardlinks.sh).
 6. **Automatická tvorba galerie:** Po úspěšném testu vygeneruje interaktivní náhledovou galerii [`build/gallery.html`](build/gallery.html) a publikuje ji na GitHub Pages.
 
 ### Lokální spuštění validace:
@@ -168,7 +168,7 @@ Součástí repozitáře je automatizovaný kontrolní skript [`tools/validate_p
 python3 tools/validate_picons.py --gallery
 ```
 
-Automatická oprava rozměrů nebo parity:
+Automatické doplnění chybějícího rozlišení (parity):
 ```bash
 python3 tools/validate_picons.py --fix
 ```
