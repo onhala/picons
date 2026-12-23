@@ -179,6 +179,11 @@ def validate_all(fix=False):
             else:
                 all_errors.append(ValidationError(m, "ERR_PARITY_640", "Chybí v 640/ rozlišení"))
 
+    if fix and (missing_in_1024 or missing_in_640):
+        # Doplněné soubory projdou stejnou kontrolou jako ostatní
+        files_640 = {f.name: f for f in DIR_640.glob("*.png")}
+        files_1024 = {f.name: f for f in DIR_1024.glob("*.png")}
+
     # 2. Kontrola 640/
     print("\n🔍 Analýza rozlišení 640x640...")
     for name, fpath in sorted(files_640.items()):
@@ -203,9 +208,15 @@ def validate_all(fix=False):
                     continue
                 parts = line.split()
                 if len(parts) >= 3 and parts[0] == "ln":
-                    src = parts[1]
+                    src, dst = parts[1], parts[2]
                     if not (DIR_640 / src).exists():
                         all_warnings.append(ValidationError(src, "WARN_HARDLINK_SRC", f"Řádek {line_no}: Zdroj {src} neexistuje v 640/", is_error=False))
+                        continue
+                    for directory in (DIR_640, DIR_1024):
+                        if not (directory / dst).exists():
+                            all_errors.append(ValidationError(dst, "ERR_HARDLINK_DST", f"Řádek {line_no}: Alias {dst} chybí v {directory.name}/"))
+                        elif (directory / src).exists() and (directory / src).read_bytes() != (directory / dst).read_bytes():
+                            all_errors.append(ValidationError(dst, "ERR_HARDLINK_DIFF", f"Řádek {line_no}: Alias {dst} se v {directory.name}/ liší od zdroje {src}"))
 
     # 5. Kontrola manifestu zdrojů source/sources.json
     sources_json_path = REPO_ROOT / "source" / "sources.json"
@@ -367,7 +378,7 @@ def generate_contact_sheet():
 def main():
     parser = argparse.ArgumentParser(description="Picons Quality Assurance Validator")
     parser.add_argument("--file", type=str, help="Otestovat pouze jeden konkrétní picon (rychlý audit jednoho souboru)")
-    parser.add_argument("--fix", action="store_true", help="Automaticky opravit paritu a rozměry")
+    parser.add_argument("--fix", action="store_true", help="Doplnit chybějící rozlišení (640 nebo 1024) z druhé složky, rozměry existujících souborů nemění")
     parser.add_argument("--gallery", action="store_true", help="Vygenerovat HTML galerii a kontaktní list")
     args = parser.parse_args()
 
